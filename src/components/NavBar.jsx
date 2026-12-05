@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { Container } from "react-bootstrap";
 import { Sun, Moon, Github, Linkedin } from "react-bootstrap-icons";
 import { useTheme } from "../hooks/useTheme";
@@ -13,9 +13,30 @@ const NavBar = () => {
   const [theme, toggleTheme]         = useTheme();
   const toggleRef = useRef(null);
   const linksRef  = useRef(null);
+  const progressRef = useRef(null);
+  const [hovered, setHovered] = useState(null);
+  const [pill, setPill]       = useState(null);
+
+  // Slide the highlight pill to the hovered link, or back to the active one
+  useLayoutEffect(() => {
+    const measure = () => {
+      const link = linksRef.current?.querySelector(`a[href="#${hovered ?? activeLink}"]`);
+      if (link) setPill({ x: link.parentElement.offsetLeft, w: link.offsetWidth });
+    };
+    measure();
+    document.fonts?.ready.then(measure);
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [hovered, activeLink]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 50);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${progress})`;
+    };
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -86,9 +107,16 @@ const NavBar = () => {
           </button>
 
           {/* Desktop nav links */}
-          <ul ref={linksRef} id="nav-links" className={`nav-links${menuOpen ? " open" : ""}`} role="list">
+          <ul ref={linksRef} id="nav-links" className={`nav-links${menuOpen ? " open" : ""}`} role="list" onPointerLeave={() => setHovered(null)}>
+            {pill && (
+              <li
+                className="nav-pill"
+                aria-hidden="true"
+                style={{ width: pill.w, transform: `translateX(${pill.x}px)` }}
+              />
+            )}
             {SECTIONS.map((s) => (
-              <li key={s}>
+              <li key={s} onPointerEnter={() => setHovered(s)}>
                 <a
                   href={`#${s}`}
                   className={`nav-link${activeLink === s ? " active" : ""}`}
@@ -108,6 +136,7 @@ const NavBar = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="social-btn"
+            data-fx="magnet"
               aria-label="Visit Hari's GitHub profile"
             >
               <Github size={18} aria-hidden="true" />
@@ -117,6 +146,7 @@ const NavBar = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="social-btn"
+            data-fx="magnet"
               aria-label="Visit Hari's LinkedIn profile"
             >
               <Linkedin size={18} aria-hidden="true" />
@@ -128,9 +158,11 @@ const NavBar = () => {
               aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
               onClick={toggleTheme}
             >
-              {theme === "dark"
-                ? <Sun size={17} aria-hidden="true" />
-                : <Moon size={17} aria-hidden="true" />}
+              <span key={theme} className="theme-icon">
+                {theme === "dark"
+                  ? <Sun size={17} aria-hidden="true" />
+                  : <Moon size={17} aria-hidden="true" />}
+              </span>
             </button>
 
           {/* Hamburger */}
@@ -148,6 +180,7 @@ const NavBar = () => {
             </button>
           </div>
         </Container>
+        <div ref={progressRef} className="scroll-progress" aria-hidden="true" />
       </nav>
     </header>
   );

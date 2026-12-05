@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "react-bootstrap-icons";
 
 const ProjectCards = ({ title, description, tech, imgURL, link }) => (
-  <article className="project-card">
+  <article className="project-card" data-fx="tilt">
     <div className="project-img-wrap">
       <img src={imgURL} alt={`Screenshot of ${title}`} loading="lazy" />
     </div>
@@ -18,6 +18,7 @@ const ProjectCards = ({ title, description, tech, imgURL, link }) => (
         target="_blank"
         rel="noopener noreferrer"
         className="btn-outline"
+        data-fx="magnet"
         aria-label={`View Project: ${title}`}
       >
         View Project <ArrowUpRight size={14} aria-hidden="true" />

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Container, Row, Col } from "react-bootstrap";
+import { Send } from "react-bootstrap-icons";
 
 const INITIAL = {
   firstName: "",
@@ -51,25 +52,30 @@ const Contact = () => {
       <Container>
         <Row className="align-items-center gx-4 gy-5">
           <Col md={5} className="d-none d-md-block">
-            <img
-              src="/img/hari3-720.jpg"
-              alt="Hari Pace"
-              width="720"
-              height="706"
-              loading="lazy"
-              className="contact-img"
-            />
+            <div className="contact-img-wrap" data-reveal="left">
+              <div className="contact-img-card" data-fx="tilt">
+                <img
+                  src="/img/hari3-720.jpg"
+                  alt="Hari Pace"
+                  width="720"
+                  height="706"
+                  loading="lazy"
+                  className="contact-img"
+                />
+              </div>
+            </div>
           </Col>
 
           <Col md={7}>
             <div>
-              <h2 className="section-heading">
+              <h2 className="section-heading" data-reveal="heading">
                 Get in Touch
               </h2>
-              <p className="section-subtext">
+              <p className="section-subtext" data-reveal="up">
                 Have a project in mind or just want to say hello? Drop me a line.
               </p>
 
+              <div data-reveal="up">
               <form
                 className="contact-form"
                 onSubmit={handleSubmit}
@@ -155,10 +161,11 @@ const Contact = () => {
                   </p>
                 )}
 
-                <button type="submit" className="btn-primary">
-                  Send Message
+                <button type="submit" className="btn-primary btn-send" data-fx="magnet">
+                  Send Message <Send size={16} aria-hidden="true" />
                 </button>
               </form>
+              </div>
             </div>
           </Col>
         </Row>

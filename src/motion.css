@@ -1,0 +1,276 @@
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 70%, transparent);
+  mask: linear-gradient(#000 70%, transparent);
+}
+
+/* Name: letters rise out of a mask, then jump when hovered */
+.banner-name .word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.banner-name .letter {
+  display: inline-block;
+  /* room for ascenders and descenders inside the clip */
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+  clip-path: inset(-40% -10% 0 -10%);
+}
+.banner-name .letter > span {
+  display: inline-block;
+  animation: letter-rise 0.8s var(--ease-out) backwards;
+  animation-delay: calc(var(--i) * 45ms + 100ms);
+  transition: transform 0.35s var(--ease-spring), color 0.2s ease;
+}
+.banner-name .accent .letter > span {
+  animation: letter-rise 0.8s var(--ease-out) backwards,
+             letter-flash 0.9s ease backwards;
+  animation-delay: calc(var(--i) * 45ms + 100ms), calc(var(--i) * 90ms + 500ms);
+}
+@media (hover: hover) and (pointer: fine) {
+  .banner-name .letter:hover > span {
+    transform: translateY(-0.1em) rotate(-4deg);
+    color: var(--dot-b);
+  }
+}
+@keyframes letter-rise {
+  from { transform: translateY(115%) rotate(8deg); }
+}
+@keyframes letter-flash {
+  40% { color: var(--text-primary); text-shadow: 0 0 28px var(--dot-b); }
+}
+
+.banner-role,
+.banner-tags,
+.banner-bio,
+.banner-text-col > .btn-primary {
+  animation: rise-in 0.7s var(--ease-out) backwards;
+}
+.banner-role  { animation-delay: 0.45s; }
+.banner-tags  { animation-delay: 0.52s; }
+.banner-bio   { animation-delay: 0.6s; }
+.banner-text-col > .btn-primary { animation-delay: 0.7s; }
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+}
+
+.banner-tag {
+  transition: transform 0.35s var(--ease-spring), border-color 0.2s ease,
+              color 0.2s ease, box-shadow 0.3s ease;
+  background-image: radial-gradient(60px circle at var(--mx, -100px) var(--my, -100px),
+                    color-mix(in srgb, var(--dot-a) 35%, transparent), transparent 75%);
+}
+@media (hover: hover) and (pointer: fine) {
+  .banner-tag:hover {
+    transform: translateY(-3px);
+    color: var(--text-primary);
+    border-color: var(--dot-a);
+    box-shadow: 0 8px 22px -10px var(--glow);
+  }
+}
+
+/* Portrait + orbit */
+.orbit {
+  position: relative;
+  isolation: isolate;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  animation: portrait-in 1s var(--ease-out) backwards;
+}
+.orbit:active { cursor: grabbing; }
+@keyframes portrait-in {
+  from { transform: scale(0.9); }
+}
+.orbit .banner-avatar {
+  z-index: 2;
+  background: none;
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.35s var(--ease-out);
+}
+.orbit .banner-avatar img {
+  position: relative;
+  pointer-events: none;
+}
+/* gradient ring that sweeps round once, and again while hovered */
+.orbit .banner-avatar::before,
+.orbit .banner-avatar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from var(--spin), #7c3aed, #3b82f6, #22d3ee, #7c3aed);
+  animation: spin-border 2.4s var(--ease-out) backwards;
+}
+.orbit .banner-avatar::after {
+  z-index: -1;
+  filter: blur(28px);
+  opacity: 0.45;
+}
+.orbit:hover .banner-avatar::before,
+.orbit:hover .banner-avatar::after {
+  animation: spin-border 3s linear infinite;
+}
+.orbit-item {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+}
+.orbit-badge {
+  display: grid;
+  place-items: center;
+  width: clamp(36px, 4.2vw, 48px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1px solid color-mix(in srgb, var(--brand) 55%, transparent);
+  box-shadow: 0 6px 22px -8px var(--brand);
+  animation: badge-in 0.6s var(--ease-out) 0.35s backwards;
+}
+.orbit-badge .brand-icon {
+  width: 52%;
+  height: 52%;
+  background-color: var(--brand);
+}
+@keyframes badge-in {
+  from { opacity: 0; transform: scale(0.6); }
+}
+
+/* ============================================================
+   Navigation extras
+   ============================================================ */
+.nav-links > li:not(.nav-pill) { position: relative; z-index: 1; }
+@media (min-width: 768px) {
+  .nav-links { position: relative; }
+  .nav-link { display: inline-block; }
+}
+.nav-pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--dot-a) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--dot-a) 40%, transparent);
+  transition: transform 0.35s var(--ease-out), width 0.35s var(--ease-out);
+}
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--dot-a), var(--dot-b), #22d3ee);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+.theme-icon {
+  display: inline-flex;
+  animation: icon-swap 0.45s var(--ease-spring);
+}
+@keyframes icon-swap {
+  from { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+}
+
+/* Theme change spreads out from the toggle (View Transitions API) */
+.theme-switching *,
+.theme-switching body { transition: none !important; }
+.theme-switching::view-transition-old(root),
+.theme-switching::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.theme-switching::view-transition-new(root) {
+  animation: theme-spread 0.65s cubic-bezier(0.65, 0, 0.35, 1);
+}
+@keyframes theme-spread {
+  from { clip-path: circle(0 at var(--vt-x) var(--vt-y)); }
+  to   { clip-path: circle(var(--vt-r) at var(--vt-x) var(--vt-y)); }
+}
+
+/* ============================================================
+   Section headings
+   ============================================================ */
+.section-heading { position: relative; padding-bottom: 0.6rem; }
+.section-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 64px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, var(--dot-a), var(--dot-b));
+  transform-origin: left;
+  transition: transform 0.7s var(--ease-out) 0.35s;
+}
+
+/* ============================================================
+   Scroll reveals (only active once useReveal has run)
+   ============================================================ */
+[data-motion] [data-reveal] {
+  transition: opacity 0.6s ease var(--d, 0ms),
+              transform 0.8s var(--ease-out) var(--d, 0ms),
+              filter 0.6s ease var(--d, 0ms),
+              clip-path 0.9s var(--ease-out) var(--d, 0ms);
+}
+[data-motion] [data-reveal="up"]:not([data-shown]) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+[data-motion] [data-reveal="left"]:not([data-shown]) {
+  opacity: 0;
+  transform: translateX(-48px);
+}
+[data-motion] [data-reveal="pop"]:not([data-shown]) {
+  opacity: 0;
+  transform: translateY(22px) scale(0.85);
+  filter: blur(6px);
+}
+[data-motion] [data-reveal="card"]:not([data-shown]) {
+  opacity: 0;
+  transform: perspective(1000px) translateY(60px) rotateX(-14deg);
+}
+/* A fully clipped element never counts as "in view", so leave a sliver */
+[data-motion] [data-reveal="heading"] { clip-path: inset(-10% 0 -10% 0); }
+[data-motion] [data-reveal="heading"]:not([data-shown]) {
+  clip-path: inset(-10% 85% -10% 0);
+  opacity: 0;
+  transform: translateX(-20px);
+}
+[data-motion] [data-reveal="heading"]:not([data-shown])::after { transform: scaleX(0); }
+[data-motion] [data-reveal="line"]:not([data-shown]) {
+  opacity: 0;
+  transform: translateX(-16px);
+}
+
+/* ============================================================
+   Form fields
+   ============================================================ */
+.form-group label { transition: color 0.2s ease; }
+.form-group:focus-within label { color: var(--accent-text); }
+.form-group input:hover:not(:focus):not([aria-invalid="true"]),
+.form-group textarea:hover:not(:focus):not([aria-invalid="true"]) {
+  border-color: var(--accent-mid);
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  box-shadow: 0 0 0 3px rgba(91, 109, 239, 0.22), 0 8px 28px -12px var(--glow);
+}
+
+/* ============================================================
+   Reduced motion: no movement, final states only
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .skill-slot .skill-chip,
+  .skill-slot .brand-icon { transform: none !important; }
+}

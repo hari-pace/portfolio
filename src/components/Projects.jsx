@@ -36,16 +36,23 @@ const Projects = () => {
     <section className="projects-section" id="projects" aria-label="Projects">
       <Container>
         <div>
-          <h2 className="section-heading">Projects</h2>
-          <p className="section-subtext">
+          <h2 className="section-heading" data-reveal="heading">Projects</h2>
+          <p className="section-subtext" data-reveal="up">
             A selection of projects created either alone or during my time at
             WBS Coding School.
           </p>
         </div>
 
         <div className="projects-grid">
-          {PROJECTS.map((project) => (
-            <ProjectCards key={project.title} {...project} />
+          {PROJECTS.map((project, i) => (
+            <div
+              key={project.title}
+              className="project-slot"
+              data-reveal="card"
+              style={{ "--d": `${i * 120}ms` }}
+            >
+              <ProjectCards {...project} />
+            </div>
           ))}
         </div>
       </Container>

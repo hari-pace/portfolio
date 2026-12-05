@@ -1,52 +1,21 @@
 import { Container } from "react-bootstrap";
-import ReactLogo from "../assets/img/react-black.svg";
-import HTML    from "../assets/img/html-black.svg";
-import JS      from "../assets/img/js-black.svg";
-import TS      from "../assets/img/typescript.svg";
-import CSS     from "../assets/img/CSS.svg";
-import Tailwind from "../assets/img/tailwind.svg";
-import Node    from "../assets/img/node.svg";
-import Express from "../assets/img/express.svg";
-import Postgres from "../assets/img/postgresql.svg";
-import MongoDB  from "../assets/img/mongodb.svg";
-import MySQL   from "../assets/img/mysql.svg";
-import Firebase from "../assets/img/firebase.svg";
-import Dart    from "../assets/img/dart.svg";
-import Flutter from "../assets/img/flutter.svg";
-import NextJS  from "../assets/img/nextjs.svg";
-
-const FRONTEND = [
-  { name: "HTML5",       icon: HTML },
-  { name: "CSS3",        icon: CSS },
-  { name: "JavaScript",  icon: JS },
-  { name: "TypeScript",  icon: TS },
-  { name: "React.js",    icon: ReactLogo },
-  { name: "Next.js",     icon: NextJS },
-  { name: "TailwindCSS", icon: Tailwind },
-  { name: "Dart",        icon: Dart },
-  { name: "Flutter",     icon: Flutter },
-];
-
-const BACKEND = [
-  { name: "Node.js",    icon: Node },
-  { name: "Express.js", icon: Express },
-  { name: "Firebase",   icon: Firebase },
-];
-
-const DATABASES = [
-  { name: "MySQL",      icon: MySQL },
-  { name: "PostgreSQL", icon: Postgres },
-  { name: "MongoDB",    icon: MongoDB },
-];
+import { FRONTEND, BACKEND, DATABASES, brandVars } from "../data/skills";
 
 const SkillGroup = ({ label, skills }) => (
   <div className="skills-category">
-    <h3 className="skills-category-label">{label}</h3>
+    <h3 className="skills-category-label" data-reveal="line">{label}</h3>
     <div className="skills-grid">
-      {skills.map(({ name, icon }) => (
-        <div key={name} className="skill-chip">
-          <img src={icon} alt="" aria-hidden="true" />
-          <span>{name}</span>
+      {skills.map((skill, i) => (
+        <div
+          key={skill.name}
+          className="skill-slot"
+          data-reveal="pop"
+          style={{ ...brandVars(skill), "--d": `${i * 55}ms` }}
+        >
+          <div className="skill-chip" data-fx="spot">
+            <span className="brand-icon" aria-hidden="true" />
+            <span>{skill.name}</span>
+          </div>
         </div>
       ))}
     </div>
@@ -58,8 +27,8 @@ const Skills = () => {
     <section className="skills-section" id="skills" aria-label="Skills">
       <Container>
         <div>
-          <h2 className="section-heading">Skills</h2>
-          <p className="section-subtext">
+          <h2 className="section-heading" data-reveal="heading">Skills</h2>
+          <p className="section-subtext" data-reveal="up">
             Through a mix of school-based learning during my 17-week course at
             WBS Coding School, along with lots of self-learning, I have built
             the following technical skill set.

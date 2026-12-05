@@ -24,6 +24,7 @@ const Footer = () => (
             target="_blank"
             rel="noopener noreferrer"
             className="social-btn"
+            data-fx="magnet"
             aria-label="GitHub profile"
           >
             <Github size={18} aria-hidden="true" />
@@ -33,6 +34,7 @@ const Footer = () => (
             target="_blank"
             rel="noopener noreferrer"
             className="social-btn"
+            data-fx="magnet"
             aria-label="LinkedIn profile"
           >
             <Linkedin size={18} aria-hidden="true" />

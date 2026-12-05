@@ -1,8 +1,24 @@
 import { useState, useEffect } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import { ArrowRightCircle, CodeSlash, GeoAlt } from "react-bootstrap-icons";
+import HeroCanvas from "./HeroCanvas";
+import OrbitAvatar from "./OrbitAvatar";
 
 const ROLE = "Full-Stack Web Developer";
+
+/* eslint-disable react/prop-types */
+/** Splits text into letters that rise into place one after another. */
+const Letters = ({ text, from, className = "" }) => (
+  <span className={`word ${className}`}>
+    {[...text].map((char, i) => (
+      <span key={i} className="letter" style={{ "--i": from + i }}>
+        <span>{char}</span>
+      </span>
+    ))}
+  </span>
+);
+
+/* eslint-enable react/prop-types */
 
 const Banner = () => {
   const [reducedMotion] = useState(
@@ -21,13 +37,18 @@ const Banner = () => {
   return (
     <section className="banner" id="home" aria-label="Introduction">
       <div className="banner-bg" aria-hidden="true" />
+      <HeroCanvas />
       <Container className="banner-content">
         <Row className="align-items-center gx-4 gy-5">
           <Col xs={12} md={6} xl={7}>
             <div className="banner-text-col">
               <h1 className="banner-name">
-                Hi, I&rsquo;m{" "}
-                <span className="accent">Hari</span>
+                <span className="visually-hidden">Hi, I&rsquo;m Hari</span>
+                <span aria-hidden="true">
+                  <Letters text="Hi," from={0} />{" "}
+                  <Letters text={"I\u2019m"} from={3} />{" "}
+                  <Letters text="Hari" from={6} className="accent" />
+                </span>
               </h1>
 
               <p className="visually-hidden">{ROLE}</p>
@@ -37,10 +58,10 @@ const Banner = () => {
               </p>
 
               <div className="banner-tags">
-                <span className="banner-tag">
+                <span className="banner-tag" data-fx="spot">
                   <CodeSlash aria-hidden="true" /> Full-Stack Web Developer
                 </span>
-                <span className="banner-tag">
+                <span className="banner-tag" data-fx="spot">
                   <GeoAlt aria-hidden="true" /> Munich, DE
                 </span>
               </div>
@@ -57,6 +78,7 @@ const Banner = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-primary"
+                data-fx="magnet"
               >
                 Find me on LinkedIn{" "}
                 <ArrowRightCircle size={18} aria-hidden="true" />
@@ -65,7 +87,7 @@ const Banner = () => {
           </Col>
 
           <Col xs={12} md={6} xl={5} className="banner-img-col">
-            <div className="banner-avatar">
+            <OrbitAvatar>
               <img
                 src="/img/hari3-720.jpg"
                 srcSet="/img/hari3-480.jpg 480w, /img/hari3-720.jpg 720w"
@@ -77,7 +99,7 @@ const Banner = () => {
                 fetchpriority="high"
                 alt="Portrait of Hari Pace"
               />
-            </div>
+            </OrbitAvatar>
           </Col>
         </Row>
       </Container>
