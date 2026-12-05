@@ -4,7 +4,6 @@ const ProjectCards = ({ title, description, tech, imgURL, link }) => (
   <article className="project-card">
     <div className="project-img-wrap">
       <img src={imgURL} alt={`Screenshot of ${title}`} loading="lazy" />
-      <div className="project-img-overlay" aria-hidden="true" />
     </div>
     <div className="project-body">
       <h3 className="project-title">{title}</h3>
@@ -19,7 +18,7 @@ const ProjectCards = ({ title, description, tech, imgURL, link }) => (
         target="_blank"
         rel="noopener noreferrer"
         className="btn-outline"
-        aria-label={`View ${title} live demo`}
+        aria-label={`View Project: ${title}`}
       >
         View Project <ArrowUpRight size={14} aria-hidden="true" />
       </a>

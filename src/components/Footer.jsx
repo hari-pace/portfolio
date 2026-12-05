@@ -1,14 +1,13 @@
 import { Container } from "react-bootstrap";
-import Logo    from "../assets/img/hari1.jpg";
-import Github  from "../assets/img/github.png";
-import LinkedIn from "../assets/img/linkedin.svg";
+import { Github, Linkedin } from "react-bootstrap-icons";
+import Logo from "../assets/img/hari1.jpg";
 
 const Footer = () => (
   <footer className="site-footer">
     <Container>
       <div className="footer-inner">
         <button
-          style={{ background: "none", border: "none", padding: 0 }}
+          className="btn-reset"
           aria-label="Scroll to top"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         >
@@ -27,7 +26,7 @@ const Footer = () => (
             className="social-btn"
             aria-label="GitHub profile"
           >
-            <img src={Github} alt="" aria-hidden="true" />
+            <Github size={18} aria-hidden="true" />
           </a>
           <a
             href="https://linkedin.com/in/hari-pace"
@@ -36,7 +35,7 @@ const Footer = () => (
             className="social-btn"
             aria-label="LinkedIn profile"
           >
-            <img src={LinkedIn} alt="" aria-hidden="true" />
+            <Linkedin size={18} aria-hidden="true" />
           </a>
         </div>
       </div>

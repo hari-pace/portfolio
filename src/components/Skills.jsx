@@ -1,5 +1,4 @@
 import { Container } from "react-bootstrap";
-import { useInView } from "../hooks/useInView";
 import ReactLogo from "../assets/img/react-black.svg";
 import HTML    from "../assets/img/html-black.svg";
 import JS      from "../assets/img/js-black.svg";
@@ -42,7 +41,7 @@ const DATABASES = [
 
 const SkillGroup = ({ label, skills }) => (
   <div className="skills-category">
-    <p className="skills-category-label">{label}</p>
+    <h3 className="skills-category-label">{label}</h3>
     <div className="skills-grid">
       {skills.map(({ name, icon }) => (
         <div key={name} className="skill-chip">
@@ -55,16 +54,11 @@ const SkillGroup = ({ label, skills }) => (
 );
 
 const Skills = () => {
-  const [ref, inView] = useInView();
-
   return (
     <section className="skills-section" id="skills" aria-label="Skills">
       <Container>
-        <div
-          ref={ref}
-          className={`reveal${inView ? " is-visible" : ""}`}
-        >
-          <h2 className="section-heading gradient-text">Skills</h2>
+        <div>
+          <h2 className="section-heading">Skills</h2>
           <p className="section-subtext">
             Through a mix of school-based learning during my 17-week course at
             WBS Coding School, along with lots of self-learning, I have built
@@ -72,10 +66,7 @@ const Skills = () => {
           </p>
         </div>
 
-        <div
-          className={`reveal-stagger${inView ? " is-visible" : ""}`}
-          style={{ transitionDelay: "0.15s" }}
-        >
+        <div>
           <SkillGroup label="Frontend"  skills={FRONTEND}  />
           <SkillGroup label="Backend"   skills={BACKEND}   />
           <SkillGroup label="Databases" skills={DATABASES} />

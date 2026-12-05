@@ -1,7 +1,5 @@
 import { useState } from "react";
 import { Container, Row, Col } from "react-bootstrap";
-import { useInView } from "../hooks/useInView";
-import contactImg from "../assets/img/hari3.jpg";
 
 const INITIAL = {
   firstName: "",
@@ -12,19 +10,31 @@ const INITIAL = {
 };
 
 const Contact = () => {
-  const [ref, inView]     = useInView();
-  const [form, setForm]   = useState(INITIAL);
-  const [status, setStatus] = useState(null); // null | "success" | "error"
-  const [btnText, setBtnText] = useState("Send Message");
+  const [form, setForm]     = useState(INITIAL);
+  const [status, setStatus] = useState(null); // null | "opened" | "error"
+  const [errors, setErrors] = useState({});
 
-  const update = (field, value) => setForm((f) => ({ ...f, [field]: value }));
+  const update = (field, value) => {
+    setForm((f) => ({ ...f, [field]: value }));
+    setErrors((e) => ({ ...e, [field]: false }));
+    setStatus(null);
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
     const { firstName, lastName, email, phone, message } = form;
-    if (!firstName || !email || !message) {
+    const invalid = {
+      firstName: !firstName.trim(),
+      email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()),
+      message: !message.trim(),
+    };
+    setErrors(invalid);
+
+    const firstInvalid = Object.keys(invalid).find((field) => invalid[field]);
+    if (firstInvalid) {
       setStatus("error");
+      e.currentTarget.elements[firstInvalid].focus();
       return;
     }
 
@@ -32,35 +42,31 @@ const Contact = () => {
     const body = encodeURIComponent(
       `Name: ${firstName} ${lastName}\nEmail: ${email}\nPhone: ${phone}\n\n${message}`
     );
-    window.open(`mailto:haripacedev@gmail.com?subject=${subject}&body=${body}`);
-
-    setBtnText("Sent!");
-    setStatus("success");
-    setForm(INITIAL);
-    setTimeout(() => { setBtnText("Send Message"); setStatus(null); }, 4000);
+    window.location.href = `mailto:haripacedev@gmail.com?subject=${subject}&body=${body}`;
+    setStatus("opened");
   };
 
   return (
     <section className="contact-section" id="contact" aria-label="Contact">
       <Container>
-        <Row className="align-items-center g-5">
+        <Row className="align-items-center gx-4 gy-5">
           <Col md={5} className="d-none d-md-block">
             <img
-              src={contactImg}
+              src="/img/hari3-720.jpg"
               alt="Hari Pace"
+              width="720"
+              height="706"
+              loading="lazy"
               className="contact-img"
             />
           </Col>
 
           <Col md={7}>
-            <div
-              ref={ref}
-              className={`reveal reveal--right${inView ? " is-visible" : ""}`}
-            >
-              <h2 className="section-heading gradient-text" style={{ marginBottom: "0.4rem" }}>
+            <div>
+              <h2 className="section-heading">
                 Get in Touch
               </h2>
-              <p className="section-subtext" style={{ marginBottom: "1.75rem" }}>
+              <p className="section-subtext">
                 Have a project in mind or just want to say hello? Drop me a line.
               </p>
 
@@ -75,6 +81,7 @@ const Contact = () => {
                     <label htmlFor="firstName">First name *</label>
                     <input
                       id="firstName"
+                      aria-invalid={errors.firstName || undefined}
                       type="text"
                       value={form.firstName}
                       placeholder="Jane"
@@ -101,6 +108,7 @@ const Contact = () => {
                     <label htmlFor="email">Email address *</label>
                     <input
                       id="email"
+                      aria-invalid={errors.email || undefined}
                       type="email"
                       value={form.email}
                       placeholder="jane@example.com"
@@ -126,6 +134,7 @@ const Contact = () => {
                   <label htmlFor="message">Message *</label>
                   <textarea
                     id="message"
+                      aria-invalid={errors.message || undefined}
                     rows={5}
                     value={form.message}
                     placeholder="Your message..."
@@ -134,19 +143,20 @@ const Contact = () => {
                   />
                 </div>
 
-                {status === "success" && (
+                {status === "opened" && (
                   <p className="form-status success" role="status">
-                    Thanks! Your email client should open shortly.
+                    Your email app should open with the message ready. Press send
+                    there, or write to haripacedev@gmail.com directly.
                   </p>
                 )}
                 {status === "error" && (
                   <p className="form-status error" role="alert">
-                    Please fill in the required fields (first name, email, message).
+                    Please add your first name, a valid email address and a message.
                   </p>
                 )}
 
                 <button type="submit" className="btn-primary">
-                  {btnText}
+                  Send Message
                 </button>
               </form>
             </div>

@@ -1,9 +1,8 @@
-import { useState, useEffect } from "react";
-import { Sun, Moon } from "react-bootstrap-icons";
+import { useState, useEffect, useRef } from "react";
+import { Container } from "react-bootstrap";
+import { Sun, Moon, Github, Linkedin } from "react-bootstrap-icons";
 import { useTheme } from "../hooks/useTheme";
 import Logo from "../assets/img/hari1.jpg";
-import Github from "../assets/img/github.png";
-import LinkedIn from "../assets/img/linkedin.svg";
 
 const SECTIONS = ["home", "skills", "projects", "contact"];
 
@@ -12,6 +11,8 @@ const NavBar = () => {
   const [scrolled, setScrolled]     = useState(false);
   const [menuOpen, setMenuOpen]      = useState(false);
   const [theme, toggleTheme]         = useTheme();
+  const toggleRef = useRef(null);
+  const linksRef  = useRef(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
@@ -21,10 +22,46 @@ const NavBar = () => {
 
   // Close mobile menu on resize to desktop
   useEffect(() => {
-    const onResize = () => { if (window.innerWidth > 768) setMenuOpen(false); };
+    const onResize = () => { if (window.innerWidth >= 768) setMenuOpen(false); };
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
+
+  // Highlight the section currently in view
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveLink(entry.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    SECTIONS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    linksRef.current?.querySelector("a")?.focus();
+    const onKey = (e) => {
+      if (e.key !== "Escape") return;
+      setMenuOpen(false);
+      toggleRef.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
+  // Close the menu once keyboard focus moves out of the navigation
+  const handleBlur = (e) => {
+    if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) {
+      setMenuOpen(false);
+    }
+  };
 
   const handleNavClick = (section) => {
     setActiveLink(section);
@@ -34,14 +71,14 @@ const NavBar = () => {
   return (
     <header>
       <nav
-        className={`site-nav${scrolled ? " scrolled" : ""}`}
+        className={`site-nav${scrolled ? " scrolled" : ""}${menuOpen ? " menu-open" : ""}`}
         aria-label="Main navigation"
+        onBlur={handleBlur}
       >
-        <div className="nav-inner">
+        <Container className="nav-inner">
           {/* Logo */}
           <button
-            className="nav-logo-btn"
-            style={{ background: "none", border: "none", padding: 0 }}
+            className="btn-reset"
             aria-label="Scroll to top"
             onClick={() => { window.scrollTo({ top: 0, behavior: "smooth" }); setActiveLink("home"); }}
           >
@@ -49,13 +86,13 @@ const NavBar = () => {
           </button>
 
           {/* Desktop nav links */}
-          <ul className={`nav-links${menuOpen ? " open" : ""}`} role="list">
+          <ul ref={linksRef} id="nav-links" className={`nav-links${menuOpen ? " open" : ""}`} role="list">
             {SECTIONS.map((s) => (
               <li key={s}>
                 <a
                   href={`#${s}`}
                   className={`nav-link${activeLink === s ? " active" : ""}`}
-                  aria-current={activeLink === s ? "page" : undefined}
+                  aria-current={activeLink === s ? "location" : undefined}
                   onClick={() => handleNavClick(s)}
                 >
                   {s.charAt(0).toUpperCase() + s.slice(1)}
@@ -73,7 +110,7 @@ const NavBar = () => {
               className="social-btn"
               aria-label="Visit Hari's GitHub profile"
             >
-              <img src={Github} alt="" aria-hidden="true" />
+              <Github size={18} aria-hidden="true" />
             </a>
             <a
               href="https://linkedin.com/in/hari-pace"
@@ -82,7 +119,7 @@ const NavBar = () => {
               className="social-btn"
               aria-label="Visit Hari's LinkedIn profile"
             >
-              <img src={LinkedIn} alt="" aria-hidden="true" />
+              <Linkedin size={18} aria-hidden="true" />
             </a>
 
             {/* Theme toggle */}
@@ -98,6 +135,7 @@ const NavBar = () => {
 
           {/* Hamburger */}
             <button
+              ref={toggleRef}
               className="nav-toggle"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
@@ -109,7 +147,7 @@ const NavBar = () => {
               <span />
             </button>
           </div>
-        </div>
+        </Container>
       </nav>
     </header>
   );

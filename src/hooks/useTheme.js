@@ -13,7 +13,14 @@ export const useTheme = () => {
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("theme", theme);
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", theme === "dark" ? "#070b14" : "#f0f4f8");
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      // Storage can be unavailable (private mode); the theme still applies.
+    }
   }, [theme]);
 
   const toggleTheme = () => setTheme((t) => (t === "dark" ? "light" : "dark"));

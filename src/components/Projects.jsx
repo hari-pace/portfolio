@@ -1,5 +1,4 @@
 import { Container } from "react-bootstrap";
-import { useInView } from "../hooks/useInView";
 import ProjectCards from "./ProjectCards";
 import TeamUp      from "../assets/img/TeamUp-screenshot4.png";
 import SamsQuizzes from "../assets/img/Sams-quizzes-screenshot2.png";
@@ -33,25 +32,18 @@ const PROJECTS = [
 ];
 
 const Projects = () => {
-  const [ref, inView] = useInView();
-
   return (
     <section className="projects-section" id="projects" aria-label="Projects">
       <Container>
-        <div
-          ref={ref}
-          className={`reveal${inView ? " is-visible" : ""}`}
-        >
-          <h2 className="section-heading gradient-text">Projects</h2>
+        <div>
+          <h2 className="section-heading">Projects</h2>
           <p className="section-subtext">
             A selection of projects created either alone or during my time at
             WBS Coding School.
           </p>
         </div>
 
-        <div
-          className={`projects-grid reveal-stagger${inView ? " is-visible" : ""}`}
-        >
+        <div className="projects-grid">
           {PROJECTS.map((project) => (
             <ProjectCards key={project.title} {...project} />
           ))}
